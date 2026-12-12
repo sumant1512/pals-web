@@ -14,6 +14,9 @@ export const APP_ROUTES = {
   CONTACT_US: {
     PARENT: 'contact',
   },
+  DEALERSHIP: {
+    PARENT: 'dealership',
+  },
   ADMIN: {
     PARENT: 'admin',
     CHILD_ROUTES: {

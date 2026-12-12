@@ -31,6 +31,11 @@ export class HeaderComponent implements OnInit {
       id: 'products',
       routePath: APP_ROUTES.PRODUCTS.PARENT,
     },
+    {
+      label: 'Become a Partner',
+      id: 'dealership',
+      routePath: APP_ROUTES.DEALERSHIP.PARENT,
+    },
   ];
   // Callback property to allow external method invocation
   callback?: () => void;

@@ -22,6 +22,13 @@ const routes: Routes = [
       ),
   },
   {
+    path: APP_ROUTES.DEALERSHIP.PARENT,
+    loadComponent: () =>
+      import('./dealership/dealership.component').then(
+        (m) => m.DealershipComponent
+      ),
+  },
+  {
     path: APP_ROUTES.PRODUCTS.PARENT,
     loadChildren: () =>
       import('./products/products.module').then((m) => m.ProductsModule),
