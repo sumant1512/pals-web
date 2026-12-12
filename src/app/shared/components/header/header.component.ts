@@ -7,10 +7,10 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { AuthenticationService } from '../../services/authentication.service';
 import { FeatureService } from 'src/app/customer/feature.service';
-import { SessionStorageService } from '../../services/session-storage.service';
 import { APP_ROUTES } from '../../constants/app-routes.constants';
+import { ShopperAuthService } from '../../services/shopper-auth.service';
+import { StoreService } from '../../services/store.service';
 
 @Component({
   selector: 'app-header',
@@ -23,6 +23,7 @@ export class HeaderComponent implements OnInit {
   scrollStatus: boolean = false;
   isHeaderOpen: boolean = false;
   isUserLoggedIn: boolean = false;
+  cartCount = 0;
   headerLinks = [
     { label: 'Home', id: 'banner', routePath: APP_ROUTES.HOME },
     { label: 'About Us', id: 'about', routePath: APP_ROUTES.ABOUT_US.PARENT },
@@ -35,10 +36,10 @@ export class HeaderComponent implements OnInit {
   // Callback property to allow external method invocation
   callback?: () => void;
   constructor(
-    private authenticationService: AuthenticationService,
+    private auth: ShopperAuthService,
+    private store: StoreService,
     private router: Router,
-    readonly featureService: FeatureService,
-    private sessionStorageService: SessionStorageService
+    readonly featureService: FeatureService
   ) {}
 
   ngOnInit(): void {
@@ -50,22 +51,16 @@ export class HeaderComponent implements OnInit {
   }
 
   checkLogin(): void {
-    this.subcription.add(
-      this.authenticationService.isUserLoggedIn().subscribe((resp) => {
-        this.isUserLoggedIn = resp;
-      })
-    );
+    this.subcription.add(this.auth.loggedIn.subscribe((v) => (this.isUserLoggedIn = v)));
+    this.subcription.add(this.store.cartCount.subscribe((n) => (this.cartCount = n)));
   }
 
   authClick(): void {
     if (this.isUserLoggedIn) {
-      this.subcription.add(
-        this.authenticationService.logout().subscribe((response) => {
-          this.sessionStorageService.clearAll();
-        })
-      );
+      this.router.navigate(['/account']);
+    } else {
+      this.router.navigate(['/login'], { queryParams: { returnUrl: this.router.url } });
     }
-    this.router.navigate(['login']);
   }
 
   @HostListener('window:scroll', [])

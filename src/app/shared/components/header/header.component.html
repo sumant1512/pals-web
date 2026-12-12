@@ -67,24 +67,21 @@
             <button type="button" class="contact">CONTACT</button></a
           >
         </li>
-        <li
-          *ngIf="featureService.isEnabled('isOnlineOrderEnabled')"
-          class="nav-item me-0 me-md-3 me-lg-4 d-none d-lg-block"
-        >
-          <a class="nav-link contact-link" (click)="authClick()">
-            <button type="button" class="contact">
-              {{ isUserLoggedIn ? "Logout" : "Login" }}
-            </button></a
-          >
-        </li>
-        <li
-          *ngIf="featureService.isEnabled('isOnlineOrderEnabled')"
-          class="nav-item me-0 me-md-3 me-lg-4 d-none d-lg-block"
-        >
-          <a class="nav-link contact-link" [routerLink]="'/cart'">
-            <button type="button">Cart</button></a
-          >
-        </li>
+        <ng-container *ngIf="featureService.isEnabled('isOnlineOrderEnabled')">
+          <li class="nav-item me-0 me-md-3 me-lg-4">
+            <a class="nav-link contact-link cursor-pointer" (click)="authClick(); scrollPage()" data-bs-toggle="collapse" data-bs-target="#navbarNav.show">
+              <button type="button" class="contact">{{ isUserLoggedIn ? "My Account" : "Login" }}</button>
+            </a>
+          </li>
+          <li class="nav-item me-0 me-md-3 me-lg-4">
+            <a class="nav-link contact-link" [routerLink]="'/cart'" (click)="scrollPage()" aria-label="Cart">
+              <button type="button" class="contact position-relative">
+                Cart
+                <span *ngIf="cartCount > 0" class="badge rounded-pill bg-danger ms-1">{{ cartCount }}</span>
+              </button>
+            </a>
+          </li>
+        </ng-container>
       </ul>
     </div>
   </div>

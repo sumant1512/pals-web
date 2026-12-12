@@ -1,0 +1,166 @@
+<div class="estimate-container container p-0">
+  <div class="invoice-header mb-4">
+    <div class="row estimate-info">
+      <div class="col-md-6 mb-3">
+        <label for="estimateName" class="form-label fw-bold"
+          >Estimate for:</label
+        >
+        <input
+          id="estimateName"
+          type="text"
+          [(ngModel)]="estimateInfo.name"
+          class="form-control"
+        />
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="estimateAddress" class="form-label fw-bold">Address:</label>
+        <input
+          id="estimateAddress"
+          type="text"
+          [(ngModel)]="estimateInfo.address"
+          class="form-control"
+        />
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="estimateContact" class="form-label fw-bold">Contact:</label>
+        <input
+          id="estimateContact"
+          type="text"
+          [(ngModel)]="estimateInfo.contact"
+          class="form-control"
+        />
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="estimateDate" class="form-label fw-bold">Date:</label>
+        <input
+          id="estimateDate"
+          type="date"
+          [(ngModel)]="estimateInfo.date"
+          class="form-control"
+        />
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="estimateNumber" class="form-label fw-bold">Est. No.:</label>
+        <input
+          id="estimateNumber"
+          type="text"
+          [(ngModel)]="estimateInfo.number"
+          class="form-control"
+        />
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="estimateType" class="form-label fw-bold">Type:</label>
+        <select
+          id="estimateType"
+          [(ngModel)]="estimateInfo.estimateType"
+          class="form-select"
+        >
+          <option value="Estimate">Estimate</option>
+          <option value="Invoice">Invoice</option>
+        </select>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="estimateType" class="form-label fw-bold"
+          >Transport Charges:</label
+        >
+        <select
+          id="estimateType"
+          [(ngModel)]="estimateInfo.isTransportIncluded"
+          class="form-select"
+        >
+          <option value="true">Include</option>
+          <option value="false">Exclude</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-bordered" style="min-width: 600px">
+      <thead class="table-light">
+        <tr>
+          <th>Description</th>
+          <th>Pack Size</th>
+          <th>Rate</th>
+          <th>Quantity</th>
+          <th>Weight</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of products">
+          <td>{{ p.description }}</td>
+          <td>{{ p.size }}</td>
+          <td>₹ {{ p.rate }}</td>
+          <td>
+            <input
+              type="number"
+              [(ngModel)]="p.qty"
+              min="0"
+              class="form-control form-control-sm"
+              style="width: 80px"
+            />
+          </td>
+          <td>{{ getWeight(p) }}</td>
+          <td>₹ {{ getTotal(p) | number : "1.2-2" }}</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="5" class="text-end fw-bold">Subtotal</td>
+          <td>₹ {{ getSubtotal() | number : "1.2-2" }}</td>
+        </tr>
+        <tr>
+          <td colspan="5" class="text-end fw-bold">Discount %</td>
+          <td>
+            <input
+              type="number"
+              [(ngModel)]="discountPercent"
+              (ngModelChange)="getGrandTotal()"
+              min="0"
+              max="100"
+              class="form-control form-control-sm d-inline-block"
+              style="width: 70px"
+            />%
+          </td>
+        </tr>
+        <tr>
+          <td colspan="5" class="text-end fw-bold">Discount</td>
+          <td>₹ {{ getDiscountAmount() | number : "1.2-2" }}</td>
+        </tr>
+        <tr *ngIf="estimateInfo.isTransportIncluded === 'true'">
+          <td colspan="5" class="text-end fw-bold">Freight Charges</td>
+          <td>
+            <input
+              type="number"
+              [(ngModel)]="transportCharges"
+              min="0"
+              max="100"
+              class="form-control form-control-sm d-inline-block"
+              style="width: 70px"
+            />
+          </td>
+        </tr>
+        <tr>
+          <td colspan="5" class="text-end fw-bold">Total</td>
+          <td>₹ {{ getGrandTotal() | number : "1.2-2" }}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="text-danger">
+    <h4><strong>Note</strong></h4>
+    <ol>
+      <li>
+        Weight can be varied as the weight shown here is calculated as per pack
+        size.
+      </li>
+      <li>Rates are valid for estimate day only and can be varied.</li>
+    </ol>
+  </div>
+
+  <div class="no-print text-end mt-4">
+    <button (click)="openPreview()" class="btn btn-primary">Preview</button>
+  </div>
+</div>

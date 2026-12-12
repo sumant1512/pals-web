@@ -16,7 +16,6 @@ import {
 } from '@angular/common/http';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import { QRCodeModule } from 'angularx-qrcode';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -40,7 +39,6 @@ export function HttpLoaderFactory(http: HttpClient) {
       useClass: AuthInterceptor,
       multi: true,
     },
-    AuthInterceptor,
     provideHttpClient(withInterceptorsFromDi()),
     importProvidersFrom(
       TranslateModule.forRoot({
@@ -52,7 +50,6 @@ export function HttpLoaderFactory(http: HttpClient) {
         defaultLanguage: 'en-US',
       })
     ),
-    QRCodeModule,
     provideClientHydration(),
   ],
 })

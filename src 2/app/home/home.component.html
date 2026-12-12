@@ -1,0 +1,16 @@
+<div>
+  <app-banner></app-banner>
+  <app-about></app-about>
+  <app-category-section></app-category-section>
+  <app-product-carousel></app-product-carousel>
+  <app-testimonials></app-testimonials>
+  <app-contact-form></app-contact-form>
+  <app-faq></app-faq>
+  <div class="text-end">
+    <span
+      [ngClass]="isBeActive ? 'bg-success' : 'bg-danger'"
+      class="badge bg-success"
+      >{{ isBeActive ? "Success" : "Danger" }}</span
+    >
+  </div>
+</div>

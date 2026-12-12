@@ -2,24 +2,22 @@
   <img
     class="w-100"
     [src]="getSafeImageUrl(product.image)"
-    [alt]="product.productName"
+    [alt]="product.productName + ' ' + product.productType"
     width="400"
     height="400"
     loading="lazy"
   />
   <div>
     <h6 class="products-title mt-3" [title]="product.productName">
-      {{ product.productName }} ({{ product.productType }})
+      {{ product.productName }}<span *ngIf="product.productType"> ({{ product.productType }})</span>
     </h6>
 
     <p class="products-description mt-2 mb-0">
       {{ product.shortDescription }}
     </p>
-    <h6 class="mt-2">
+    <h6 class="mt-2" *ngIf="product.priceStartingFrom">
       <span class="price-label">starting from</span>
-      <span class="products-price">
-        ₹ {{ product?.priceStartingFrom | number : "1.0-0" }}</span
-      >
+      <span class="products-price"> ₹ {{ product.priceStartingFrom | number : "1.0-0" }}</span>
     </h6>
   </div>
 </div>

@@ -10,6 +10,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { SkeletonComponent } from './components/skeleton/skeleton.component';
 import { ContactFormComponent } from './components/contact-form/contact-form.component';
 import { FaqComponent } from './components/faq/faq.component';
+import { AddressFormComponent } from './components/address-form/address-form.component';
 
 @NgModule({
   declarations: [
@@ -20,6 +21,7 @@ import { FaqComponent } from './components/faq/faq.component';
     SkeletonComponent,
     ContactFormComponent,
     FaqComponent,
+    AddressFormComponent,
   ],
   imports: [CommonModule, FormsModule, ReactiveFormsModule, TranslateModule],
   exports: [
@@ -33,6 +35,7 @@ import { FaqComponent } from './components/faq/faq.component';
     TranslateModule,
     ContactFormComponent,
     FaqComponent,
+    AddressFormComponent,
   ],
 })
 export class SharedModule {}

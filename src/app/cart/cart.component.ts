@@ -1,7 +1,9 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { CartService } from './cart.service';
-import { SessionStorageService } from '../shared/services/session-storage.service';
+import { Cart, CartLine, StoreService } from '../shared/services/store.service';
+import { apiError } from '../shared/services/api.util';
 
 @Component({
   selector: 'app-cart',
@@ -10,49 +12,55 @@ import { SessionStorageService } from '../shared/services/session-storage.servic
 })
 export class CartComponent implements OnInit, OnDestroy {
   subscription = new Subscription();
-  userId: any;
-  cartItems: any = [];
-  constructor(
-    private cartService: CartService,
-    private sessionStorageService: SessionStorageService
-  ) {}
+  cart: Cart = { items: [], subtotal: 0 };
+  loading = true;
+  busyLine: number | null = null;
+  error = '';
+  private readonly isBrowser: boolean;
+
+  constructor(private store: StoreService, private router: Router, @Inject(PLATFORM_ID) platformId: object) {
+    this.isBrowser = isPlatformBrowser(platformId);
+  }
 
   ngOnInit(): void {
-    this.userId = this.sessionStorageService.getItem('userId');
-    this.getCartItems();
-  }
-
-  getCartItems(): void {
-    if (this.userId) {
-      this.subscription.add(
-        this.cartService
-          .getCartItems(parseInt(this.userId))
-          .subscribe((resp) => {
-            this.cartItems = resp.data;
-            console.log(this.cartItems);
-          })
-      );
-    }
-  }
-
-  updateCartItemQuantity(cartItemId: number, quantity: number): void {
+    this.subscription.add(this.store.cart.subscribe((c) => (this.cart = c)));
+    if (!this.isBrowser) return;
     this.subscription.add(
-      this.cartService
-        .updateCartItemQuantity(cartItemId, quantity)
-        .subscribe((resp) => {
-          if (resp) {
-            this.getCartItems();
-          }
-        })
+      this.store.refreshCart().subscribe({
+        next: () => (this.loading = false),
+        error: (e) => { this.loading = false; this.error = apiError(e).message; },
+      })
     );
   }
 
+  shadeOf(line: CartLine): string | null {
+    return this.store.shadeOf(line.product_id);
+  }
+
+  change(line: CartLine, delta: number): void {
+    const q = line.quantity + delta;
+    this.run(line.product_id, q <= 0 ? this.store.removeFromCart(line.product_id) : this.store.setQuantity(line.product_id, q));
+  }
+
+  remove(line: CartLine): void {
+    this.run(line.product_id, this.store.removeFromCart(line.product_id));
+  }
+
   emptyCart(): void {
+    this.run(-1, this.store.clearCart());
+  }
+
+  checkout(): void {
+    this.router.navigate(['/checkout']);
+  }
+
+  private run(id: number, call: ReturnType<StoreService['refreshCart']>): void {
+    this.busyLine = id;
+    this.error = '';
     this.subscription.add(
-      this.cartService.emptyCart(parseInt(this.userId)).subscribe((resp) => {
-        if (resp) {
-          this.getCartItems();
-        }
+      call.subscribe({
+        next: () => (this.busyLine = null),
+        error: (e) => { this.busyLine = null; this.error = apiError(e).message; },
       })
     );
   }

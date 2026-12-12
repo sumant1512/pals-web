@@ -1,17 +1,12 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { SessionStorageService } from '../services/session-storage.service';
+import { ShopperAuthService } from '../services/shopper-auth.service';
 
-export const authGuard: CanActivateFn = (route, state) => {
-  const sessionStorageService = inject(SessionStorageService);
+/** Pages that need a signed-in shopper (cart, checkout, account). Server-side rendering always lets the browser decide. */
+export const authGuard: CanActivateFn = (_route, state) => {
+  const auth = inject(ShopperAuthService);
   const router = inject(Router);
-  const authToken = sessionStorageService.getItem('authToken');
-  const userType = sessionStorageService.getItem('userType');
-  if (authToken && userType === 'Admin') {
-    return true;
-  } else {
-    router.navigate(['/login']);
-    return false;
-  }
-  // return authToken ? true : router.navigate(['']);
+  if (typeof window === 'undefined') return true;
+  if (auth.isLoggedIn) return true;
+  return router.createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
 };

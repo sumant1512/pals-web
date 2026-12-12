@@ -9,8 +9,8 @@
         }}</a
         ><span> > </span>
         <a
-          *ngIf="productDetails?._id"
-          [routerLink]="'/products/' + productDetails._id"
+          *ngIf="productDetails?.slug"
+          [routerLink]="'/products/' + productDetails.slug"
           >{{ productDetails.productName }} ({{
             productDetails.productType
           }})</a
@@ -19,12 +19,12 @@
     </div>
     <div class="row">
       <div class="col-md-6">
-        <div *ngIf="productDetails?._id" class="product-name-heading">
+        <div *ngIf="productDetails?.productName" class="product-name-heading">
           {{ productDetails.productName }} ({{ productDetails.productType }})
         </div>
-        <div *ngIf="!productDetails?._id">
+        <div *ngIf="!productDetails?.productName">
           <app-skeleton
-            [loading]="!productDetails?._id"
+            [loading]="!productDetails?.productName"
             [width]="'50%'"
             [height]="'48px'"
             borderRadius="50px"
@@ -35,12 +35,12 @@
       <div class="col-md-6 product-starting-align">
         <div>
           <span class="price-lbl"> Price Starting from </span>
-          <span *ngIf="productDetails?._id" class="fw-bold"
+          <span *ngIf="productDetails?.priceStartingFrom" class="fw-bold"
             >₹ {{ productDetails?.priceStartingFrom | number : "1.0-0" }}</span
           >
-          <ng-content *ngIf="!productDetails?._id">
+          <ng-content *ngIf="!productDetails?.priceStartingFrom">
             <app-skeleton
-              [loading]="!productDetails?._id"
+              [loading]="!productDetails?.priceStartingFrom"
               [height]="'21px'"
               [width]="'44px'"
               borderRadius="8px"
@@ -63,7 +63,7 @@
         </div>
         <img
           *ngIf="productDetails?.largeImage"
-          [src]="getSafeImageUrl(productDetails?.largeImage)"
+          [src]="getSafeImageUrl(productDetails.largeImage || '')"
           class="rounded float-start img-fluid product-image"
           [alt]="productDetails?.productName || 'Product Image'"
           width="450"
@@ -75,7 +75,7 @@
         <div class="fw-semibold d-block mb-3">Select Colour</div>
         <div class="row mb-3">
           <div class="col-4 col-lg-3">
-            <div class="selected-color-box"></div>
+            <div class="selected-color-box" [style.background-color]="selectedShade || null" [title]="selectedShade || 'No shade selected'"></div>
           </div>
           <div class="col-4 col-lg-3 text-center">
             <div class="add-more" type="button" (click)="openModal()">
@@ -91,7 +91,7 @@
 
         <label class="fw-semibold d-block mb-2">Select Quantity</label>
         <div class="mb-4">
-          <ng-content *ngIf="!productDetails?._id">
+          <ng-content *ngIf="!productDetails?.packSize">
             <div *ngFor="let _ of [1, 2, 3]" class="mb-3">
               <app-product-quantity-card></app-product-quantity-card>
             </div>
@@ -101,9 +101,33 @@
               [productName]="productDetails.productName"
               [productImage]="productDetails.thumbnail"
               [packSize]="pack.size"
-              [price]="pack.mrp"
+              [price]="pack.price || pack.mrp"
+              [mrp]="pack.mrp"
+              [discount]="pack.discount"
+              [orderable]="orderingEnabled"
+              [inStock]="pack.inStock !== false"
+              [quantity]="pack.productId ? quantities[pack.productId] || 0 : 0"
+              (quantityChange)="setQuantity(pack, $event)"
             ></app-product-quantity-card>
           </div>
+        </div>
+
+        <div *ngIf="orderingEnabled" class="mb-4">
+          <div *ngIf="selectedCount" class="mb-2 small">
+            {{ selectedCount }} item(s) · <strong>₹ {{ selectedTotal | number : "1.0-0" }}</strong>
+            <span *ngIf="selectedShade"> · shade {{ selectedShade }}</span>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-primary" (click)="addToCart()" [disabled]="busy">
+              <span *ngIf="busy" class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>Add to cart
+            </button>
+            <button type="button" class="btn btn-outline-primary" (click)="addToCart(true)" [disabled]="busy">Buy now</button>
+            <button type="button" class="btn btn-outline-secondary" (click)="toggleWishlist()" [attr.aria-pressed]="wishlisted">
+              {{ wishlisted ? '♥ Saved' : '♡ Save' }}
+            </button>
+          </div>
+          <div *ngIf="message" class="text-success small mt-2" role="status">{{ message }} <a routerLink="/cart">View cart</a></div>
+          <div *ngIf="error" class="text-danger small mt-2" role="alert">{{ error }}</div>
         </div>
       </div>
     </div>
@@ -136,4 +160,4 @@
   </div>
 </div>
 
-<app-shade-dialog *ngIf="showModal" (close)="closeModal()"></app-shade-dialog>
+<app-shade-dialog *ngIf="showModal" (close)="closeModal()" (addShade)="onShade($event)"></app-shade-dialog>

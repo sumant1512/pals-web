@@ -1,0 +1,46 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate class="row g-2">
+  <div class="col-md-6">
+    <label class="form-label small" for="af-name">Full name</label>
+    <input id="af-name" class="form-control" formControlName="recipient_name" autocomplete="name" />
+    <div *ngIf="invalid('recipient_name')" class="text-danger small">Required</div>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label small" for="af-phone">Mobile</label>
+    <div class="input-group">
+      <span class="input-group-text">+91</span>
+      <input id="af-phone" class="form-control" formControlName="phone" maxlength="10" inputmode="numeric" autocomplete="tel-national" />
+    </div>
+    <div *ngIf="invalid('phone')" class="text-danger small">Enter a 10-digit mobile number</div>
+  </div>
+  <div class="col-12">
+    <label class="form-label small" for="af-l1">Address</label>
+    <input id="af-l1" class="form-control" formControlName="line1" placeholder="House no., street" autocomplete="address-line1" />
+    <div *ngIf="invalid('line1')" class="text-danger small">Required</div>
+  </div>
+  <div class="col-12">
+    <input class="form-control" formControlName="line2" placeholder="Area, landmark (optional)" autocomplete="address-line2" aria-label="Address line 2" />
+  </div>
+  <div class="col-md-4">
+    <label class="form-label small" for="af-city">City</label>
+    <input id="af-city" class="form-control" formControlName="city" autocomplete="address-level2" />
+    <div *ngIf="invalid('city')" class="text-danger small">Required</div>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label small" for="af-state">State</label>
+    <input id="af-state" class="form-control" formControlName="state" autocomplete="address-level1" />
+    <div *ngIf="invalid('state')" class="text-danger small">Required</div>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label small" for="af-pin">PIN code</label>
+    <input id="af-pin" class="form-control" formControlName="pincode" maxlength="6" inputmode="numeric" autocomplete="postal-code" />
+    <div *ngIf="invalid('pincode')" class="text-danger small">Enter a 6-digit PIN code</div>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label small" for="af-label">Label (optional)</label>
+    <input id="af-label" class="form-control" formControlName="label" placeholder="Home, Site, Shop…" />
+  </div>
+  <div class="col-12 d-flex gap-2 mt-2">
+    <button type="submit" class="btn btn-primary" [disabled]="busy">{{ submitLabel }}</button>
+    <button type="button" class="btn btn-outline-secondary" (click)="cancel.emit()">Cancel</button>
+  </div>
+</form>

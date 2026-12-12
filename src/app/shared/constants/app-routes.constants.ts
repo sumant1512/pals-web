@@ -1,6 +1,8 @@
 export const APP_ROUTES = {
   HOME: '',
   LOGIN: 'login',
+  CHECKOUT: 'checkout',
+  ACCOUNT: 'account',
   TRY_ON: 'try-on',
   PRODUCTS: {
     PARENT: 'products',
@@ -13,23 +15,6 @@ export const APP_ROUTES = {
   },
   CONTACT_US: {
     PARENT: 'contact',
-  },
-  ADMIN: {
-    PARENT: 'admin',
-    CHILD_ROUTES: {
-      DASHBOARD: 'dashboard',
-      CREATE_COUPON: 'add-coupon',
-      VIEW_COUPON: 'view-coupon',
-      ADD_DEALER: 'add-dealer',
-      VIEW_DEALER: 'view-dealer',
-      DEALER_LEDGER: 'dealer-ledger',
-      ADD_PRODUCT: 'add-product',
-      VIEW_PRODUCT: 'view-product',
-      EDIT_PRODUCT: 'edit-product',
-      DEALER_TRANSACTIONS: 'dealer-transactions',
-      DEALER_CREDIT_REQUEST: 'dealer-credit-request',
-      PAYMENT_REQUEST: 'payment-request',
-    },
   },
   ESTIMATE: {
     PARENT: 'estimate',

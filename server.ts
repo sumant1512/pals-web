@@ -35,7 +35,8 @@ export function app(): express.Express {
       .render({
         bootstrap: AppServerModule,
         documentFilePath: indexHtml,
-        url: `${protocol}://${headers.host}${originalUrl}`,
+        // behind the Netlify function the request arrives on a local port: the public host is in x-forwarded-*
+        url: `${headers['x-forwarded-proto'] || protocol}://${headers['x-forwarded-host'] || headers.host}${originalUrl}`,
         publicPath: distFolder,
         providers: [{ provide: APP_BASE_HREF, useValue: baseUrl }],
       })

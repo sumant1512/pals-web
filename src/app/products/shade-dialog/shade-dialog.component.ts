@@ -56,16 +56,6 @@ export class ShadeDialogComponent implements OnInit, OnDestroy {
     this.addShade.emit(this.shadeForm.value.color || '#FFFFFF');
   }
 
-  generateShadeCard(): void {
-    this.subscription.add(
-      this.productsService
-        .generateFanDeck(this.colorShadesList)
-        .subscribe((resp) => {
-          console.log(resp);
-        })
-    );
-  }
-
   closeModal() {
     this.close.emit();
   }

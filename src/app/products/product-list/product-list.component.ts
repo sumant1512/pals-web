@@ -3,7 +3,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { ProductsService } from '../products.service';
 import { FeatureService } from 'src/app/customer/feature.service';
-import { ALL_PRODUCTS } from 'src/app/shared/constants/products';
+import { IProduct } from '../products.interface';
 
 @Component({
   selector: 'app-product-list',
@@ -13,14 +13,17 @@ import { ALL_PRODUCTS } from 'src/app/shared/constants/products';
 export class ProductListComponent implements OnInit, OnDestroy {
   private subscription = new Subscription();
   isProductsLoading = false;
-  productList = ALL_PRODUCTS;
+  productList: IProduct[];
 
   constructor(
     private productsService: ProductsService,
     private router: Router,
     private activatedRoute: ActivatedRoute,
     readonly featureService: FeatureService
-  ) {}
+  ) {
+    // Static catalog first (also what server-side rendering shows); replaced by the live catalog.
+    this.productList = this.productsService.fallbackCatalog;
+  }
 
   ngOnInit(): void {
     this.getProductList();
@@ -28,16 +31,15 @@ export class ProductListComponent implements OnInit, OnDestroy {
 
   getProductList(): void {
     this.subscription.add(
-      this.productsService.getProductList().subscribe((productList) => {
+      this.productsService.getCatalog().subscribe((list) => {
         this.isProductsLoading = false;
-        if (productList && productList.status) {
-          this.productList = productList.products;
-        }
+        this.productList = list;
       })
     );
   }
 
-  navigateToProduct(id: number): void {
+  navigateToProduct(id: string | undefined): void {
+    if (!id) return;
     this.router.navigate([id], { relativeTo: this.activatedRoute });
   }
 

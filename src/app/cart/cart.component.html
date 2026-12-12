@@ -1,66 +1,50 @@
-<section>
-  <div class="container cart-heading">
-    <div class="row mt-5">
-      <div class="col-lg-12">
-        <div class="row shop-listing">
-          <div *ngIf="cartItems?.length; else empty_cart">
-            <table class="table shop-table" *ngIf="cartItems?.length">
-              <tr>
-                <th class="b-0">Name</th>
-                <th class="b-0">Pack Size</th>
-                <th class="b-0">Price</th>
-                <th class="b-0">Discount</th>
-                <th class="b-0">Final Price</th>
-                <th class="b-0">Quantity</th>
-                <th class="b-0 text-right">Total Price</th>
-              </tr>
-              <tr *ngFor="let item of cartItems">
-                <td>{{ item?.productName }} ({{ item?.productType }})</td>
-                <td>{{ item?.size }}</td>
-                <td>{{ item?.mrp }}</td>
-                <td>{{ item?.discount }}</td>
-                <td>{{ item?.soldPrice }}</td>
-                <td>
-                  <button
-                    class="btn btn-primary btn-sm"
-                    (click)="
-                      updateCartItemQuantity(item.cartItemId, item.quantity - 1)
-                    "
-                  >
-                    -
-                  </button>
-                  {{ item.quantity }}
-                  <button
-                    class="btn btn-primary btn-sm"
-                    (click)="
-                      updateCartItemQuantity(item.cartItemId, item.quantity + 1)
-                    "
-                  >
-                    +
-                  </button>
-                </td>
-                <td class="text-right">
-                  <h5 class="font-medium m-b-30">
-                    {{ item?.soldPrice * item?.quantity }}
-                  </h5>
-                </td>
-              </tr>
-              <tr>
-                <!-- <td colspan="3" align="right">Subtotal :{{ carts.subTotal }}</td> -->
-                <td colspan="4" align="right">
-                  <button class="btn btn-danger" (click)="emptyCart()">
-                    Empty Cart
-                  </button>
-                </td>
-              </tr>
-            </table>
-          </div>
+<div class="container cart-heading mb-5">
+  <h1 class="products-title mb-4">Your cart</h1>
 
-          <ng-template #empty_cart>
-            <app-empty-cart></app-empty-cart>
-          </ng-template>
+  <div *ngIf="loading" class="text-center py-5"><span class="spinner-border" aria-label="Loading"></span></div>
+  <div *ngIf="error" class="alert alert-danger" role="alert">{{ error }}</div>
+
+  <app-empty-cart *ngIf="!loading && !cart.items.length"></app-empty-cart>
+
+  <div *ngIf="!loading && cart.items.length" class="row g-4">
+    <div class="col-lg-8">
+      <div *ngFor="let line of cart.items" class="card mb-3">
+        <div class="card-body d-flex align-items-center gap-3 flex-wrap">
+          <img *ngIf="line.thumbnail_url" [src]="line.thumbnail_url" alt="" width="64" height="64" class="rounded object-fit-cover" />
+          <div class="flex-grow-1">
+            <div class="fw-semibold">{{ line.product_name }}</div>
+            <div class="small text-muted">₹ {{ line.price | number : "1.0-2" }} each</div>
+            <div *ngIf="shadeOf(line)" class="small">
+              Shade <span class="shade-dot" [style.background-color]="shadeOf(line)"></span> {{ shadeOf(line) }}
+            </div>
+            <div *ngIf="line.stock_status === 'out_of_stock'" class="small text-danger">Out of stock</div>
+          </div>
+          <div class="d-flex align-items-center">
+            <button type="button" class="btn btn-outline-secondary btn-sm" (click)="change(line, -1)" [disabled]="busyLine !== null" aria-label="Decrease quantity">−</button>
+            <span class="mx-2" aria-live="polite">{{ line.quantity }}</span>
+            <button type="button" class="btn btn-outline-secondary btn-sm" (click)="change(line, 1)" [disabled]="busyLine !== null" aria-label="Increase quantity">+</button>
+          </div>
+          <div class="text-end line-total">
+            <div class="fw-bold">₹ {{ line.line_total | number : "1.0-2" }}</div>
+            <button type="button" class="btn btn-link btn-sm text-danger px-0" (click)="remove(line)" [disabled]="busyLine !== null">Remove</button>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-link text-muted px-0" (click)="emptyCart()" [disabled]="busyLine !== null">Empty cart</button>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="h5">Order summary</h2>
+          <div class="d-flex justify-content-between my-3">
+            <span>Subtotal</span><strong>₹ {{ cart.subtotal | number : "1.0-2" }}</strong>
+          </div>
+          <p class="small text-muted">Discount codes and delivery are applied at checkout.</p>
+          <div class="d-grid"><button type="button" class="btn btn-primary" (click)="checkout()">Proceed to checkout</button></div>
+          <a routerLink="/products" class="d-block text-center small mt-3">Continue shopping</a>
         </div>
       </div>
     </div>
   </div>
-</section>
+</div>

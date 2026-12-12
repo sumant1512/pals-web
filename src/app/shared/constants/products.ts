@@ -3,6 +3,7 @@ import { IProduct } from 'src/app/products/products.interface';
 export const ALL_PRODUCTS = [
   {
     _id: '68d44206e7812c68fd249197',
+    slug: 'beta-shine',
     productName: 'Pals Paint Beta Shine',
     productType: 'All Rounder',
     shortDescription:
@@ -12,6 +13,7 @@ export const ALL_PRODUCTS = [
   },
   {
     _id: '68d4506f8ede7ba95213add5',
+    slug: 'plastic-interior',
     productName: 'Plastic Paint',
     productType: 'Interior',
     shortDescription:
@@ -21,6 +23,7 @@ export const ALL_PRODUCTS = [
   },
   {
     _id: '690f85ae119aceff71abeb86',
+    slug: 'plastic-exterior',
     productName: 'Plastic Paint',
     productType: 'Exterior',
     shortDescription:
@@ -30,6 +33,7 @@ export const ALL_PRODUCTS = [
   },
   {
     _id: '6918241bcbdba7e53dbd0d82',
+    slug: 'primer-interior',
     productName: 'Wall Primer',
     productType: 'Interior',
     shortDescription:
@@ -39,6 +43,7 @@ export const ALL_PRODUCTS = [
   },
   {
     _id: '69182531cbdba7e53dbd0d9d',
+    slug: 'primer-exterior',
     productName: 'Wall Primer',
     productType: 'Exterior',
     shortDescription:
@@ -48,6 +53,7 @@ export const ALL_PRODUCTS = [
   },
   {
     _id: '691825ebcbdba7e53dbd0dbc',
+    slug: 'washable-distemper',
     productName: 'Acrylic Washable Distemper',
     productType: 'All Rounder',
     shortDescription:
@@ -60,6 +66,7 @@ export const ALL_PRODUCTS = [
 export const PRODUCT_DETAILS: IProduct[] = [
   {
     _id: '68d44206e7812c68fd249197',
+    slug: 'beta-shine',
     productName: 'Pals Paint Beta Shine',
     productType: 'All Rounder',
     image: 'https://palspaint.netlify.app/products/ppbsa_1.webp',
@@ -102,6 +109,7 @@ export const PRODUCT_DETAILS: IProduct[] = [
   },
   {
     _id: '68d4506f8ede7ba95213add5',
+    slug: 'plastic-interior',
     productName: 'Plastic Paint',
     productType: 'Interior',
     image: 'https://palspaint.netlify.app/products/ppi_1.webp',
@@ -144,6 +152,7 @@ export const PRODUCT_DETAILS: IProduct[] = [
   },
   {
     _id: '690f85ae119aceff71abeb86',
+    slug: 'plastic-exterior',
     productName: 'Plastic Paint',
     productType: 'Exterior',
     image: 'https://palspaint.netlify.app/products/ppe_1.webp',
@@ -186,6 +195,7 @@ export const PRODUCT_DETAILS: IProduct[] = [
   },
   {
     _id: '6918241bcbdba7e53dbd0d82',
+    slug: 'primer-interior',
     productName: 'Wall Primer',
     productType: 'Interior',
     image: 'https://palspaint.netlify.app/products/wpi_1.webp',
@@ -228,6 +238,7 @@ export const PRODUCT_DETAILS: IProduct[] = [
   },
   {
     _id: '69182531cbdba7e53dbd0d9d',
+    slug: 'primer-exterior',
     productName: 'Wall Primer',
     productType: 'Exterior',
     image: 'https://palspaint.netlify.app/products/wpe_1.webp',
@@ -270,6 +281,7 @@ export const PRODUCT_DETAILS: IProduct[] = [
   },
   {
     _id: '691825ebcbdba7e53dbd0dbc',
+    slug: 'washable-distemper',
     productName: 'Acrylic Washable Distemper',
     productType: 'All Rounder',
     image: 'https://palspaint.netlify.app/products/awd_1.webp',

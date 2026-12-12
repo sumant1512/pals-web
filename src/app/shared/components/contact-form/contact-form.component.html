@@ -108,6 +108,7 @@
               >
                 {{ "HOME.CONTACT_US.SUBMIT_BTN_LBL" | translate }}
               </button>
+              <p *ngIf="isModalOpen" class="small mt-2 mb-0" role="status">{{ modalMessage }}</p>
             </div>
           </div>
         </form>

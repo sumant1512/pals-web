@@ -1,0 +1,47 @@
+.footer-container {
+  margin-top: 5rem;
+  background: linear-gradient(to right, #1d3ea5, #06a0e5);
+  border-top-right-radius: 40px;
+  font-family: "Manrope", sans-serif;
+
+  .header {
+    margin-bottom: 24px;
+    font-size: 24px;
+    font-weight: 500;
+  }
+
+  .footer-links {
+    font-size: 12px;
+    margin-bottom: 4px;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .description {
+    font-size: 14px;
+    line-height: 1.6;
+    color: white;
+  }
+
+  .contact-link {
+    a {
+      color: white !important;
+    }
+  }
+
+  .footer-logo {
+    max-width: 300px;
+    margin-top: -100px;
+    margin-left: -16px;
+  }
+
+  .copyright {
+    font-size: 12px;
+  }
+
+  @media only screen and (min-width: 300px) and (max-width: 767px) {
+    .footer-logo {
+      margin-left: -100px;
+    }
+  }
+}

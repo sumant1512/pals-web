@@ -1,5 +1,5 @@
 {
-  "isOnlineOrderEnabled": false,
+  "isOnlineOrderEnabled": true,
   "isShadeEnabled": true,
   "isFilterEnabled": false
 }

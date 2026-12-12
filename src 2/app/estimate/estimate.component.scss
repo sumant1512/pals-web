@@ -1,0 +1,48 @@
+.estimate-container {
+  padding: 0 !important;
+  .estimate-info {
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    background-color: #f9f9f9;
+    padding: 20px;
+  }
+
+  .table-responsive {
+    overflow-x: auto;
+  }
+
+  .estimate-info .form-label {
+    margin-bottom: 4px;
+  }
+
+  .estimate-info .form-control {
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+
+  .invoice-header {
+    margin-top: 150px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    margin: 20px 0 20px 0px;
+  }
+  th,
+  td {
+    border: 1px solid #aaa;
+    padding: 8px;
+    text-align: center;
+  }
+  th {
+    background-color: #eee;
+  }
+  input[type="number"] {
+    width: 60px;
+  }
+  tfoot td {
+    font-weight: bold;
+  }
+}

@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
 import { APP_ROUTES } from './shared/constants/app-routes.constants';
 import { authGuard } from './shared/guards/auth.guard';
 import { SelectivePreloadingStrategy } from './shared/strategies/selective-preloading.strategy';
@@ -37,9 +37,13 @@ const routes: Routes = [
     canActivate: [authGuard],
   },
   {
-    path: APP_ROUTES.ADMIN.PARENT,
-    loadChildren: () =>
-      import('./admin/admin.module').then((m) => m.AdminModule),
+    path: APP_ROUTES.CHECKOUT,
+    loadChildren: () => import('./checkout/checkout.module').then((m) => m.CheckoutModule),
+    canActivate: [authGuard],
+  },
+  {
+    path: APP_ROUTES.ACCOUNT,
+    loadChildren: () => import('./account/account.module').then((m) => m.AccountModule),
     canActivate: [authGuard],
   },
   {

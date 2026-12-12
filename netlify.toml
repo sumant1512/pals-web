@@ -3,6 +3,12 @@
   publish = "dist/pals-web/browser"
   functions = "netlify/functions"
 
+[functions]
+  # the SSR bundle and the browser build (index.html) must be shipped with the function
+  included_files = ["dist/pals-web/**"]
+  node_bundler = "esbuild"
+
+# Existing files (assets, prerendered pages) are served directly; everything else is rendered by the function.
 [[redirects]]
   from = "/*"
   to = "/.netlify/functions/server"

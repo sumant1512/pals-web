@@ -1,125 +1,22 @@
-<div class="container d-none d-lg-block">
-  <div class="row paint-card">
-    <div class="col-2 text-center">
-      <app-skeleton
-        *ngIf="!productImage"
-        [loading]="!productImage"
-        [height]="'50px'"
-        [width]="'50px'"
-        borderRadius="8px"
-      ></app-skeleton>
-      <img
-        *ngIf="productImage"
-        [src]="getSafeImageUrl(productImage)"
-        alt="Paint Bucket"
-        class="img-fluid product-thumbnail"
-      />
-    </div>
-    <div class="col-4">
-      <div *ngIf="packSize" class="fw-semibold product-pack">
-        {{ packSize }} Pack
-      </div>
-      <div *ngIf="!packSize">
-        <app-skeleton
-          [loading]="true"
-          [height]="'18px'"
-          [width]="'120px'"
-          borderRadius="8px"
-        ></app-skeleton>
-      </div>
-      <div *ngIf="productName" class="text-muted small product-name">
-        {{ productName }}
-      </div>
-      <div *ngIf="!productName">
-        <app-skeleton
-          [loading]="true"
-          [height]="'18px'"
-          [width]="'80px'"
-          borderRadius="8px"
-        ></app-skeleton>
-      </div>
-    </div>
-    <div class="col-4 qty-section">
-      <span
-        *ngIf="featureService.isEnabled('isOnlineOrderEnabled')"
-        class="me-2 qty-label"
-        >Quantity:</span
-      >
-      <button
-        *ngIf="featureService.isEnabled('isOnlineOrderEnabled')"
-        class="btn qty-btn"
-      >
-        −
-      </button>
-      <span
-        *ngIf="featureService.isEnabled('isOnlineOrderEnabled')"
-        class="qty-count mx-2"
-        >0</span
-      >
-      <button
-        *ngIf="featureService.isEnabled('isOnlineOrderEnabled')"
-        class="btn qty-btn"
-      >
-        +
-      </button>
-    </div>
-    <div class="col-2">
-      <div *ngIf="price" class="text-muted small price-label">Price</div>
-      <div *ngIf="!price">
-        <app-skeleton
-          [loading]="true"
-          [height]="'18px'"
-          [width]="'60px'"
-          borderRadius="8px"
-        ></app-skeleton>
-      </div>
-      <div *ngIf="price" class="fw-bold price-amt">₹ {{ price }}</div>
-      <div *ngIf="!price">
-        <app-skeleton
-          [loading]="true"
-          [height]="'18px'"
-          [width]="'80px'"
-          borderRadius="8px"
-        ></app-skeleton>
-      </div>
-    </div>
+<div class="paint-card d-flex align-items-center flex-wrap gap-2" [class.opacity-50]="!inStock">
+  <div class="thumb text-center">
+    <app-skeleton *ngIf="!productImage" [loading]="true" [height]="'50px'" [width]="'50px'" borderRadius="8px"></app-skeleton>
+    <img *ngIf="productImage" [src]="getSafeImageUrl(productImage)" alt="" class="img-fluid product-thumbnail" />
   </div>
-</div>
-
-<!-- mobile card -->
-<div class="container d-block d-lg-none">
-  <div class="row paint-card">
-    <div class="col-8">
-      <div class="fw-semibold product-pack">{{ packSize }} Ltr. Pack</div>
-      <div class="text-muted small product-name">Plastic Paint Emulsion</div>
-    </div>
-    <div class="col-4 text-end">
-      <div class="text-muted small price-label">Price</div>
-      <div class="fw-bold price-amt">₹ {{ price }}</div>
-    </div>
-    <div class="col-12 mt-3 text-end">
-      <span
-        *ngIf="featureService.isEnabled('isOnlineOrderEnabled')"
-        class="me-2 qty-label"
-        >Quantity:</span
-      >
-      <button
-        *ngIf="featureService.isEnabled('isOnlineOrderEnabled')"
-        class="btn qty-btn"
-      >
-        −
-      </button>
-      <span
-        *ngIf="featureService.isEnabled('isOnlineOrderEnabled')"
-        class="qty-count mx-2"
-        >0</span
-      >
-      <button
-        *ngIf="featureService.isEnabled('isOnlineOrderEnabled')"
-        class="btn qty-btn"
-      >
-        +
-      </button>
-    </div>
+  <div class="flex-grow-1">
+    <div *ngIf="packSize" class="fw-semibold product-pack">{{ packSize }} Pack</div>
+    <app-skeleton *ngIf="!packSize" [loading]="true" [height]="'18px'" [width]="'120px'" borderRadius="8px"></app-skeleton>
+    <div *ngIf="productName" class="text-muted small product-name">{{ productName }}</div>
+    <div *ngIf="!inStock" class="small text-danger">Out of stock</div>
+  </div>
+  <div *ngIf="orderable && inStock" class="qty-section d-flex align-items-center">
+    <button type="button" class="btn qty-btn" (click)="change(-1)" [disabled]="!quantity" aria-label="Decrease quantity">−</button>
+    <span class="qty-count mx-2" aria-live="polite">{{ quantity || 0 }}</span>
+    <button type="button" class="btn qty-btn" (click)="change(1)" aria-label="Increase quantity">+</button>
+  </div>
+  <div class="text-end price-col">
+    <div *ngIf="price" class="fw-bold price-amt">₹ {{ price | number : "1.0-0" }}</div>
+    <div *ngIf="price && mrp && discount" class="small text-muted"><s>₹ {{ mrp | number : "1.0-0" }}</s> {{ discount }}% off</div>
+    <app-skeleton *ngIf="!price" [loading]="true" [height]="'18px'" [width]="'60px'" borderRadius="8px"></app-skeleton>
   </div>
 </div>

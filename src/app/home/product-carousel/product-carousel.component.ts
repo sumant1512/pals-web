@@ -3,7 +3,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { ProductsService } from 'src/app/products/products.service';
 import { APP_ROUTES } from 'src/app/shared/constants/app-routes.constants';
-import { ALL_PRODUCTS } from 'src/app/shared/constants/products';
+import { IProduct } from 'src/app/products/products.interface';
 
 @Component({
   selector: 'app-product-carousel',
@@ -13,13 +13,15 @@ import { ALL_PRODUCTS } from 'src/app/shared/constants/products';
 export class ProductCarouselComponent implements OnInit, OnDestroy {
   private subscription = new Subscription();
   isProductsLoading = false;
-  productList = ALL_PRODUCTS;
+  productList: IProduct[];
 
   constructor(
     private productsService: ProductsService,
     private router: Router,
     private activatedRoute: ActivatedRoute
-  ) {}
+  ) {
+    this.productList = this.productsService.fallbackCatalog;
+  }
 
   ngOnInit(): void {
     this.getProductList();
@@ -27,11 +29,9 @@ export class ProductCarouselComponent implements OnInit, OnDestroy {
 
   getProductList(): void {
     this.subscription.add(
-      this.productsService.getProductList().subscribe((productList) => {
+      this.productsService.getCatalog().subscribe((list) => {
         this.isProductsLoading = false;
-        if (productList && productList.status) {
-          this.productList = productList.products;
-        }
+        this.productList = list;
       })
     );
   }
@@ -40,8 +40,8 @@ export class ProductCarouselComponent implements OnInit, OnDestroy {
     this.router.navigate([APP_ROUTES.PRODUCTS.PARENT]);
   }
 
-  navigateToProduct(id: string): void {
-    console.log('called here', id);
+  navigateToProduct(id: string | undefined): void {
+    if (!id) return;
     this.router.navigate([APP_ROUTES.PRODUCTS.PARENT, id], {
       relativeTo: this.activatedRoute,
     });
